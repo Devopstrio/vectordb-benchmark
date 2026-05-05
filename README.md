@@ -147,8 +147,39 @@ graph TD
     Metrics --> Recall
 ```
 
+**Synthetic Vector Generation Flow:**
+```mermaid
+graph LR
+    Dist[Normal/Gaussian Distribution] --> Gen[Python Generator]
+    Gen -->|Dimension: 1536| Tensor[Float32 Tensor]
+    Tensor -->|Batch Write| S3[Training Data Lake]
+```
+
+**Benchmark Run Sequencing:**
+```mermaid
+graph TD
+    Pre[Warm-up Queries] --> Load[Load Generation]
+    Load --> Cool[Cool-down Period]
+    Cool --> Log[Aggregate Statistics]
+```
+
 ### 3. Distributed Intelligence Topology (Benchmark Runners & DBs)
 Strategically orchestrating standardized benchmark runners across global regions and diverse resource architectures, providing a unified institutional view of search performance.
+
+```mermaid
+graph TD
+    Hub[Central Benchmark Hub] --> US[US-East Runner]
+    Hub --> EU[EU-West Runner]
+    US --> DB1[Milvus Cluster A]
+    EU --> DB2[Milvus Cluster B]
+```
+
+**GPU Cluster Acceleration:**
+```mermaid
+graph LR
+    CPU[CPU Orchestrator] --> GPU[NVIDIA A100/H100]
+    GPU -->|IVF_PQ Indexing| DB[Vector DB Instance]
+```
 
 ### 4. Governance Hub & Cost Control Plane Flow
 Executing complex logic for securing the bridge between latency goals and infrastructure budgets, ensuring every database configuration is optimized for cost-performance tradeoffs.
@@ -179,26 +210,108 @@ graph LR
     Match -->|Economic| Disk
 ```
 
+**Recall Validation Logic:**
+```mermaid
+graph TD
+    Query[Test Query] --> Result[Search Result]
+    Result --> Compare[Ground Truth Comparison]
+    Compare -->|Calculate| Score[Recall@K Metric]
+```
+
 ### 5. Multi-Cloud Intelligence Federation (Cross-Cloud AI)
 Automatically managing unified search standards across global regions and diverse cloud tenants, ensuring institutional data residency and privacy boundaries by default.
+
+```mermaid
+graph LR
+    AWS[AWS Workloads] <-->|Vector Sync| Azure[Azure Search Hub]
+    Azure <--> GCP[Vertex AI Hub]
+```
 
 ### 6. Encryption & Perimeter Protection Flow (Identity & Security)
 Managing the lifecycle of a search request, automatically enforcing institutional TLS 1.3 and resource encryption standards as required by security policy, ensuring zero-latency security confidence.
 
+```mermaid
+graph LR
+    Client[Researcher] -->|mTLS| API[Benchmark API]
+    API -->|AES-256| Storage[Experiment Results]
+```
+
+**Resource Perimeter Isolation:**
+```mermaid
+graph TD
+    Pub[Public API] --> FW[Security Perimeter]
+    FW --> Private[Private Benchmark Subnet]
+    Private --> DB[Isolated Vector DB]
+```
+
 ### 7. Institutional Intelligence Maturity Scorecard (AI Performance Dashboard)
 Grading organizational performance based on key indicators: Recall Accuracy Index, Latency Compliance Index, and Search Adoption Scores.
+
+```mermaid
+graph TD
+    A[Accuracy] --> Score[Maturity Index]
+    L[Latency] --> Score
+    C[Cost] --> Score
+```
 
 ### 8. Identity & RBAC for AI Governance
 Managing fine-grained access to benchmark hubs, provisioning workers, and audit logs between ML Engineers and Infrastructure teams.
 
+```mermaid
+graph LR
+    ML[ML Engineer] -->|Experiment: Start| Hub[Benchmark Hub]
+    SRE[SRE Team] -->|Resource: Scale| Hub
+    Hub -->|Log| Audit[Audit Trail]
+```
+
+**Granular Experiment RBAC:**
+```mermaid
+graph TD
+    Admin[Admin] --> ProjectA[Project Alpha: Full Access]
+    User[User] --> ProjectA[Project Alpha: View Only]
+```
+
 ### 9. IaC Deployment: Vector-DB-Benchmark-as-Code Framework
 Using modular CI/CD pipelines to deploy and manage the versioned distribution of the search hubs, target databases, and validation fleets.
+
+```mermaid
+graph LR
+    Code[Benchmark Code] --> CI[GitHub Actions]
+    CI --> Deploy[Terraform/Helm]
+    Deploy --> K8s[EKS/AKS]
+```
 
 ### 10. AIOps Intelligence Drift & Risk Validation Flow
 Using advanced analytics to identify sudden surges in query latency, unauthorized database changes, or unusual delivery pattern changes that could result in institutional risk or audit failure.
 
+```mermaid
+graph TD
+    Latency[Latency Spike] --> Alert[Anomaly Detected]
+    Alert --> Diagnose[Root Cause Analysis]
+```
+
+**Index Performance Drift:**
+```mermaid
+graph LR
+    Start[Fresh Index] --> Decay[Performance Decay]
+    Decay --> Rebuild[Automated Index Optimization]
+```
+
 ### 11. Metadata Lake for Forensic AI Audit
 Storing long-term records of every search integration event (metadata), every benchmark executed, and every performance telemetry for institutional record-keeping and forensic analysis.
+
+```mermaid
+graph LR
+    Event[Benchmark Event] -->|JSON| Lake[Audit Lake]
+    Lake --> Dash[Executive Dashboard]
+```
+
+**Forensic Experiment Record:**
+```mermaid
+graph TD
+    ID[Experiment ID] --> Manifest[Model & Hardware Manifest]
+    Manifest --> Results[p99 & Recall Data]
+```
 
 ---
 
