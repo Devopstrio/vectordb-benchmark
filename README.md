@@ -4,7 +4,7 @@
 
 <h1>Vector DB Benchmark</h1>
 
-<p><strong>The Strategic Foundation for Enterprise Vector Database Performance Evaluation, Accuracy Profiling, and AI Infrastructure Cost Optimization using Infrastructure as Code</strong></p>
+<p><strong>The Strategic Foundation for Enterprise Vector Database Performance Evaluation, Accuracy Profiling, and AI Infrastructure Cost Optimization using Infrastructure as Code.</strong></p>
 
 [![Standard: AI-Infra-Excellence](https://img.shields.io/badge/Standard-AI--Infra--Excellence-blue.svg?style=for-the-badge&labelColor=000000)]()
 [![Status: Production--Ready](https://img.shields.io/badge/Status-Production--Ready-emerald.svg?style=for-the-badge&labelColor=000000)]()
@@ -13,7 +13,7 @@
 <br/>
 
 > **"Scale is the ultimate benchmark for AI."** 
-> Vector DB Benchmark (Vector-Bench) is an enterprise-grade platform designed to provide a secure, measurable, and highly automated foundation for global AI infrastructure evaluation. It orchestrates the complex lifecycle of vector database benchmarking—from synthetic data generation and high-dimensional indexing to real-time latency profiling, recall measurement, and unified infrastructure cost modeling. By providing a centralized command center with unified benchmark-as-code scenarios, automated performance pipelines, and immutable experiment logs, it enables organizations to eliminate AI performance bottlenecks, ensure cost-optimal scaling, and drive rapid digital transformation across the entire enterprise ecosystem.
+> The **Vector DB Benchmark (Vector-Bench)** is an institutional-grade platform designed to provide a secure, measurable, and highly automated foundation for evaluating AI search infrastructure. It orchestrates the entire benchmarking lifecycle—from synthetic data generation to high-dimensional indexing and real-time latency profiling.
 
 </div>
 
@@ -21,380 +21,173 @@
 
 ## 🏛️ Executive Summary
 
-AI workloads are increasingly dependent on vector databases; lack of visibility into vector search performance and cost is a strategic architectural risk. Organizations fail to scale AI apps not because of a lack of models, but because of fragmented benchmarking standards, lack of accurate recall measurement, and an inability to model infrastructure costs with operational precision.
+AI workloads are increasingly dependent on vector databases; however, a lack of visibility into search performance and infrastructure cost is a primary architectural risk. Organizations often fail to scale AI applications because of fragmented benchmarking standards and an inability to model TCO with operational precision.
 
-This platform provides the **AI Performance Intelligence Plane**. It implements a complete **Enterprise Vector Benchmarking Framework**—from modular Indexing and Query engines to specialized Cost and Reporting hubs. By operationalizing vector profiling as a primary architectural pillar, it ensures that your global AI stack is not just "functional," but continuously optimized and delivered with strategic performance-aligned precision.
+This platform provides the **AI Performance Intelligence Plane**. It implements a complete **Enterprise Vector Benchmarking Framework**, enabling data teams to validate latency (p99), recall accuracy, and cost-efficiency as primary architectural pillars. By treating benchmarking as code, we ensure that every AI stack is continuously optimized for strategic performance.
+
+---
+
+## 📐 Principal Architecture: AI Performance Intelligence Plane
+
+This reference architecture illustrates the end-to-end benchmarking flow, from dataset orchestration to high-fidelity metric visualization in a multi-cloud AI environment.
+
+```mermaid
+graph LR
+    %% Subgraph Definitions
+    subgraph Identity["Identity & Security"]
+        direction TB
+        IDP[Microsoft Entra ID / AWS IAM]
+        RBAC[Fine-grained Experiment Control]
+        Vault[HashiCorp Vault / Key Vault]
+    end
+
+    subgraph DataOrchestration["Dataset Orchestration Layer"]
+        direction TB
+        Gen[Synthetic Vector Generator]
+        HF[Hugging Face / S3 Loader]
+        Clean[Data Normalization Engine]
+    end
+
+    subgraph IntelligencePlane["Benchmark Intelligence Plane (Hub)"]
+        direction TB
+        API[FastAPI Benchmark Gateway]
+        Engine[recall & Latency Profiler]
+        CostEngine[Infrastructure Cost Modeler]
+        DB[(Postgres: Experiment State)]
+        Cache[(Redis: Real-time Metrics)]
+    end
+
+    subgraph WorkerLayer["Distributed Benchmark Runners"]
+        direction TB
+        K8s[EKS / AKS GPU Clusters]
+        Runner[Vector Search Runner]
+        Profiler[P99 Latency Tailing]
+    end
+
+    subgraph TargetDBs["Target Vector Database Layer"]
+        direction TB
+        Milvus[Milvus / Qdrant Clusters]
+        Pinecone[Pinecone / Weaviate]
+        Chroma[Chroma / PGVector]
+    end
+
+    subgraph DevOps["DevOps & AI Infrastructure"]
+        direction TB
+        GH[GitHub Actions Pipelines]
+        TF[Terraform AI Modules]
+        Helm[Helm Chart Registry]
+    end
+
+    subgraph Observability["Performance Observability"]
+        direction TB
+        Prom[Prometheus / OpenTelemetry]
+        Grafana[Grafana AI Dashboards]
+        Audit[Immutable Experiment Logs]
+    end
+
+    %% Flow Arrows
+    Users((ML Engineers)) -->|HTTPS/TLS| API
+    API -->|1. Define Experiment| Gen
+    Gen -->|2. Stream Vectors| Runner
+    Runner -->|3. Query| TargetDBs
+    TargetDBs -->|4. Results| Runner
+    Runner -->|5. Metrics| Cache
+    Cache -->|6. Store| DB
+    
+    API -->|7. Analyze| CostEngine
+    GH -->|8. Provision Infra| TF
+    TF -->|9. Deploy DBs| TargetDBs
+    
+    TargetDBs -->|Telemetery| Prom
+    Prom -->|Visualize| Grafana
+    Grafana -->|Audit Trail| Audit
+
+    %% Styling
+    classDef identity fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef data fill:#f5f5f5,stroke:#616161,stroke-width:2px;
+    classDef intel fill:#ede7f6,stroke:#311b92,stroke-width:2px;
+    classDef worker fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef target fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px;
+    classDef devops fill:#fffde7,stroke:#f57f17,stroke-width:2px;
+    classDef ops fill:#fce4ec,stroke:#880e4f,stroke-width:2px;
+
+    class Identity identity;
+    class DataOrchestration data;
+    class IntelligencePlane intel;
+    class WorkerLayer worker;
+    class TargetDBs target;
+    class DevOps devops;
+    class Observability ops;
+```
 
 ---
 
 ## 🏛️ Core Platform Pillars
 
-1. **Synthetic Data Engine**: High-performance generation of high-dimensional vector datasets with configurable distributions and scales.
-2. **Indexing Profiler Engine**: Carrier-grade engine for evaluating flat, IVF, and HNSW-like graph indices for build time and memory footprint.
-3. **Latency & Throughput Hub**: Real-time measurement of p95/p99 search latency and queries-per-second (QPS) under varying loads.
-4. **Recall & Accuracy Validator**: Intelligent validation of search accuracy (k-NN recall) against brute-force ground truths.
-5. **Infrastructure Cost Modeler**: Advanced orchestration of compute and storage cost estimation for different vector search configurations.
-6. **Unified Experiment Dashboard**: Deep observability into benchmark history, ranking models, and comparative performance matrices.
+1.  **Synthetic Data Engine**: High-performance generation of high-dimensional vector datasets with configurable distributions (Normal, Zipfian) and scales (1M to 1B+ vectors).
+2.  **Indexing Profiler Hub**: Carrier-grade engine for evaluating build time, memory footprint, and index size for HNSW, IVF, and Flat indices.
+3.  **Latency & Throughput Monitor**: Real-time measurement of p95/p99 search latency and Queries-Per-Second (QPS) under varying concurrency levels.
+4.  **Recall & Accuracy Validator**: Intelligent validation of search accuracy (k-NN recall) against brute-force ground truths for mission-critical RAG applications.
+5.  **Infrastructure Cost Modeler**: Advanced orchestration of compute, storage, and throughput costs across different cloud providers.
+6.  **Unified Experiment Dashboard**: Deep observability into benchmark history, comparative performance matrices, and cost-efficiency scoring.
 
 ---
 
-## 📐 Architecture Storytelling: 50+ Advanced Diagrams
+## 🔄 Detailed Benchmarking Flows
 
-### 1. The Benchmark-as-Code Loop
-*The flow from experiment definition to performance intelligence.*
+### 1. The Benchmark-as-Code Lifecycle
+The lifecycle from experiment configuration to actionable AI performance intelligence.
+
 ```mermaid
 graph TD
-    subgraph "Design (Experiment)"
-        Config[Benchmark Config]
-        Data[Vector Spec]
-        Index[Index Params]
+    subgraph Config["1. Define"]
+        Spec[Experiment Spec] --> Env[Infra Provisioning]
     end
 
-    subgraph "Execution (Engine)"
-        Gen[Data Generator]
-        Build[Index Builder]
-        Search[Query Engine]
+    subgraph Data["2. Prepare"]
+        VectorGen[Vector Generation] --> IndexBuild[Target DB Indexing]
     end
 
-    subgraph "Analysis (Intelligence)"
-        Lat[Latency Profiler]
-        Rec[Recall Validator]
-        Cost[Cost Modeler]
+    subgraph Run["3. Execute"]
+        LoadGen[Query Load Generation] --> Metrics[p99 Latency Tailing]
     end
 
-    subgraph "Operations (Reports)"
-        Report[Exec Report]
-        Dash[Ops Dashboard]
-        Audit[Experiment Log]
+    subgraph Report["4. Analyze"]
+        Recall[Recall Validation] --> ROI[Cost-Efficiency Scoring]
     end
 
-    Config -->|1. Define| Gen
-    Data -->|2. Scale| Gen
-    Gen -->|3. Feed| Build
-    Index -->|4. Configure| Build
-    Build -->|5. Index| Search
-    Search -->|6. Profile| Lat
-    Search -->|6. Profile| Rec
-    Lat -->|7. Analyze| Report
-    Rec -->|7. Analyze| Report
-    Cost -->|8. Estimate| Report
-    Report -->|9. Audit| Audit
+    Env --> VectorGen
+    IndexBuild --> LoadGen
+    Metrics --> Recall
 ```
 
-### 2. Multi-Index Performance Topology
-```mermaid
-graph LR
-    Root[Experiment Run] --> HNSW[HNSW Index]
-    Root --> IVF[IVF Index]
-    Root --> Flat[Flat Index]
-    HNSW --> LatH[Latency p99]
-    IVF --> LatI[Latency p99]
-    Flat --> LatF[Latency p99]
-```
+### 2. Cost-Performance Tradeoff Framework
+The architectural logic for selecting the optimal Vector DB configuration.
 
-### 3. Vector Similarity Search Flow
 ```mermaid
 graph LR
-    Q[Query Vector] --> Filter[Pre-Filter]
-    Filter --> Match{Index Type?}
-    Match -->|Flat| Scan[Full Linear Scan]
-    Match -->|Graph| HNSW[Graph Traversal]
-    Match -->|Cluster| IVF[Centroid Search]
-    Scan --> Result[Top-K Results]
-    HNSW --> Result
-    IVF --> Result
-```
+    subgraph Input["Requirements"]
+        Latency[Latency Goal]
+        Accuracy[Recall Goal]
+        Budget[Budget Constraint]
+    end
 
-### 4. Vector DB Benchmark Architecture
-```mermaid
-graph LR
-    UI[React Dashboard] --> API[FastAPI Gateway]
-    API --> Cache[(Redis Result Cache)]
-    API --> DB[(Postgres Experiment DB)]
-    API --> Engine[Benchmark Engine]
-```
+    subgraph Evaluator["Vector-Bench Engine"]
+        Match{Evaluation}
+    end
 
-### 5. Deployment Topology: High-Scale AI Bench Hub
-```mermaid
-graph LR
-    Region[AI Region] --> Hub[Benchmark Hub]
-    Hub --> S1[EKS GPU Cluster]
-    Hub --> S2[EKS CPU Cluster]
-    Hub --> S3[S3 Dataset Lake]
-    S1 --> Storage[(High-IOPS EBS)]
-```
+    subgraph Result["Recommendation"]
+        HNSW[HNSW: High Performance]
+        IVF[IVF: Balanced Scale]
+        Disk[DiskANN: Low Cost]
+    end
 
-### 6. Cost-Performance Tradeoff Model
-```mermaid
-graph LR
-    Perf[Search Speed] --> Cost{Price Point?}
-    Cost -->|High| S1[In-Memory HNSW]
-    Cost -->|Medium| S2[SSD IVF-PQ]
-    Cost -->|Low| S3[Cold DiskANN]
-```
-
-### 7. Foundation: Multi-Environment Setup
-```mermaid
-graph LR
-    F[Foun] --> M[Mult]
-```
-
-### 8. Security: Secure Benchmark Vault
-```mermaid
-graph LR
-    N[Netw] --> S[Secu]
-```
-
-### 9. Component: Data Generation Engine
-```mermaid
-graph LR
-    C[Comp] --> D[Data]
-```
-
-### 10. Component: Index Engine
-```mermaid
-graph LR
-    C[Comp] --> I[Inde]
-```
-
-### 11. Component: Query Engine
-```mermaid
-graph LR
-    C[Comp] --> Q[Quer]
-```
-
-### 12. Component: Cost Engine
-```mermaid
-graph LR
-    C[Comp] --> C[Cost]
-```
-
-### 13. Logic: k-NN Recall Calculation
-```mermaid
-graph LR
-    L[Logi] --> K[kNNR]
-```
-
-### 14. Logic: Batch Query Logic
-```mermaid
-graph LR
-    L[Logi] --> B[Batc]
-```
-
-### 15. Logic: Scalability Simulation
-```mermaid
-graph LR
-    L[Logi] --> S[Scal]
-```
-
-### 16. Logic: Mixed Workload Pattern
-```mermaid
-graph LR
-    L[Logi] --> M[Mixe]
-```
-
-### 17. Architecture: Global Control Plane
-```mermaid
-graph LR
-    A[Arch] --> G[Glob]
-```
-
-### 18. Architecture: Vector Mesh
-```mermaid
-graph LR
-    A[Arch] --> V[Vect]
-```
-
-### 19. Architecture: Multi-Sink Metrics
-```mermaid
-graph LR
-    A[Arch] --> M[Mult]
-```
-
-### 20. Pattern: Benchmark-as-Code
-```mermaid
-graph LR
-    P[Patt] --> B[Benc]
-```
-
-### 21. Pattern: Immutable Results
-```mermaid
-graph LR
-    P[Patt] --> I[Immu]
-```
-
-### 22. Pattern: Automated Profiling
-```mermaid
-graph LR
-    P[Patt] --> A[Auto]
-```
-
-### 23. Security: Signed Result Digests
-```mermaid
-graph LR
-    S[Secu] --> S[Sign]
-```
-
-### 24. Security: RBAC Experiment Access
-```mermaid
-graph LR
-    S[Secu] --> R[RBAC]
-```
-
-### 25. Security: Secure Audit Record
-```mermaid
-graph LR
-    S[Secu] --> S[Secu]
-```
-
-### 26. Feature: Recall Heatmap UI
-```mermaid
-graph LR
-    F[Feat] --> R[Reco]
-```
-
-### 27. Feature: Real-time Latency Tailing
-```mermaid
-graph LR
-    F[Feat] --> R[Real]
-```
-
-### 28. Feature: Auto-generated Charts
-```mermaid
-graph LR
-    F[Feat] --> A[Auto]
-```
-
-### 29. Compliance: AI Data Governance
-```mermaid
-graph LR
-    C[Comp] --> A[AIDG]
-```
-
-### 30. Compliance: Audit Trail Persistence
-```mermaid
-graph LR
-    C[Comp] --> A[Audi]
-```
-
-### 31. Infrastructure: Redis Result Cache
-```mermaid
-graph LR
-    I[Infr] --> R[Redi]
-```
-
-### 32. Infrastructure: Postgres Metadata DB
-```mermaid
-graph LR
-    I[Infr] --> P[Post]
-```
-
-### 33. Deployment: Kubernetes GPU Pods
-```mermaid
-graph LR
-    D[Depl] --> K[Kube]
-```
-
-### 34. Deployment: Multi-Region Data Sync
-```mermaid
-graph LR
-    D[Depl] --> M[Mult]
-```
-
-### 35. Monitoring: p99 latency KPI
-```mermaid
-graph LR
-    M[Moni] --> P[P99L]
-```
-
-### 36. Monitoring: QPS load alerts
-```mermaid
-graph LR
-    M[Moni] --> Q[QPSL]
-```
-
-### 37. UI: Unified AI Bench Dashboard
-```mermaid
-graph LR
-    U[UI] --> U[Unif]
-```
-
-### 38. UI: Dataset Hub UI
-```mermaid
-graph LR
-    U[UI] --> D[Data]
-```
-
-### 39. UI: Latency View
-```mermaid
-graph LR
-    U[UI] --> L[Late]
-```
-
-### 40. UI: Throughput Heatmap
-```mermaid
-graph LR
-    U[UI] --> T[Thro]
-```
-
-### 41. CI/CD: Config validation pipeline
-```mermaid
-graph LR
-    C[CICD] --> C[Conf]
-```
-
-### 42. CI/CD: Vector engine tests
-```mermaid
-graph LR
-    C[CICD] --> V[Vect]
-```
-
-### 43. Strategy: Performance-First AI
-```mermaid
-graph LR
-    S[Stra] --> P[Perf]
-```
-
-### 44. Strategy: Data-Driven Optimization
-```mermaid
-graph LR
-    S[Stra] --> D[Data]
-```
-
-### 45. Feature: Multi-Cloud Search Bridge
-```mermaid
-graph LR
-    F[Feat] --> M[Mult]
-```
-
-### 46. Feature: Real-time Outage Alerts
-```mermaid
-graph LR
-    F[Feat] --> R[Real]
-```
-
-### 47. Feature: Recall Forecasting
-```mermaid
-graph LR
-    F[Feat] --> R[Reco]
-```
-
-### 48. Logic: Cost Estimation Engine
-```mermaid
-graph LR
-    L[Logi] --> C[Cost]
-```
-
-### 49. Data Model: Experiment Result Entity
-```mermaid
-graph LR
-    D[Data] --> E[Expe]
-```
-
-### 50. Enterprise AI Excellence
-```mermaid
-graph LR
-    E[Entr] --> A[AIEx]
+    Latency --> Match
+    Accuracy --> Match
+    Budget --> Match
+    Match -->|Fastest| HNSW
+    Match -->|Scalable| IVF
+    Match -->|Economic| Disk
 ```
 
 ---
@@ -402,53 +195,64 @@ graph LR
 ## 🛠️ Technical Stack & Implementation
 
 ### Platform Engine & APIs
-- **Framework**: Python 3.11+ / FastAPI.
-- **Benchmark Engine**: High-performance evaluation of vector search latency and recall.
-- **Vector Engine**: Simulated vector operations using NumPy for brute-force and graph search.
-- **Data Engine**: Synthetic vector generation for high-dimensional evaluation.
-- **Cost Engine**: Intelligent estimation of infrastructure costs based on resource usage.
-- **Cache**: Redis for session tracking and real-time result caching.
-- **Persistence**: PostgreSQL for experiment metadata, performance results, and audit trails.
-- **Observability**: Prometheus/Grafana integration for AI infrastructure monitoring.
+*   **Framework**: Python 3.11+ / FastAPI.
+*   **Vector Engine**: High-performance evaluation of vector search latency and recall using NumPy and specialized graph traversals.
+*   **Data Generation**: Multi-threaded synthetic vector generation for high-dimensional evaluation.
+*   **Cost Engine**: Intelligent estimation of infrastructure costs based on resource usage.
+*   **State Management**: PostgreSQL (Metadata) and Redis (Real-time Result Cache).
 
-### Frontend (AI Performance Command Center)
-- **Framework**: React 18 / Vite.
-- **Theme**: Violet / Cyan (Modern AI & Data aesthetic).
-- **Visualization**: Recharts for latency trends and cost-efficiency scoring.
+### Performance Dashboard
+*   **Framework**: React 18 / Vite.
+*   **Visualization**: Recharts for latency trends, recall heatmaps, and cost-efficiency scoring.
+*   **Theme**: Violet / Cyan (Modern AI & Data aesthetic).
 
 ### Infrastructure
-- **Runtime**: AWS EKS (Kubernetes) with GPU support.
-- **Deployment**: Helm charts for benchmark runners and API services.
-- **IaC**: Terraform (Modular with AI Infrastructure focus).
+*   **Runtime**: AWS EKS (Kubernetes) with support for NVIDIA GPU clusters.
+*   **Deployment**: Helm charts for benchmark runners and API services.
+*   **IaC**: Modular Terraform for AI infrastructure provisioning.
+
+---
+
+## 🏗️ IaC Mapping (Module Structure)
+
+| Module | Purpose | Real Services |
+| :--- | :--- | :--- |
+| **`infrastructure/ai-hub`** | The Benchmark Control Plane | EKS, PostgreSQL, Redis |
+| **`infrastructure/datasets`** | High-throughput data storage | S3, EBS (High IOPS) |
+| **`infrastructure/target-dbs`** | Target databases for evaluation | Milvus, Qdrant, Pinecone |
+| **`infrastructure/monitoring`** | Performance observability | Prometheus, Grafana |
 
 ---
 
 ## 🚀 Deployment Guide
 
-### Local Development
+### Local Principal Environment
 ```bash
 # Clone the repository
 git clone https://github.com/devopstrio/vectordb-benchmark.git
 cd vectordb-benchmark
 
-# Setup environment
+# Configure environment
 cp .env.example .env
 
-# Launch the Benchmark stack (API, Engines, DB, Redis, UI)
+# Launch the Benchmark stack
 make up
 
-# Generate initial vector datasets
+# Generate vector datasets
 make generate
 
-# Run a benchmark suite
+# Run the performance suite
 make benchmark
-
-# Validate AI infrastructure
-make test
 ```
-Access the Benchmark Dashboard at `http://localhost:3000`.
+
+Access the AI Performance Dashboard at `http://localhost:3000`.
 
 ---
 
 ## 📜 License
 Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+<div align="center">
+  <p>© 2026 Devopstrio. All rights reserved.</p>
+</div>
