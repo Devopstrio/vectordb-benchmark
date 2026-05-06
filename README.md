@@ -33,57 +33,57 @@ This platform provides the **AI Performance Intelligence Plane**. It implements 
 This diagram illustrates the high-level relationship between the Identity & Security layer, the Dataset Orchestration layer, and the underlying Vector Database Layer. It defines the bridge between ML Engineers and the AI performance substrate.
 
 ```mermaid
-graph LR
+flowchart LR
     %% Subgraph Definitions
     subgraph Identity["Identity & Security"]
         direction TB
-        IDP[Microsoft Entra ID / AWS IAM]
-        RBAC[Fine-grained Experiment Control]
-        Vault[HashiCorp Vault / Key Vault]
+        IDP["Microsoft Entra ID / AWS IAM"]
+        RBAC["Fine-grained Experiment Control"]
+        Vault["HashiCorp Vault / Key Vault"]
     end
 
     subgraph DataOrchestration["Dataset Orchestration Layer"]
         direction TB
-        Gen[Synthetic Vector Generator]
-        HF[Hugging Face / S3 Loader]
-        Clean[Data Normalization Engine]
+        Gen["Synthetic Vector Generator"]
+        HF["Hugging Face / S3 Loader"]
+        Clean["Data Normalization Engine"]
     end
 
     subgraph IntelligencePlane["Benchmark Intelligence Plane (Hub)"]
         direction TB
-        API[FastAPI Benchmark Gateway]
-        Engine[recall & Latency Profiler]
-        CostEngine[Infrastructure Cost Modeler]
-        DB[(Postgres: Experiment State)]
-        Cache[(Redis: Real-time Metrics)]
+        API["FastAPI Benchmark Gateway"]
+        Engine["Recall & Latency Profiler"]
+        CostEngine["Infrastructure Cost Modeler"]
+        DB[("Postgres: Experiment State")]
+        Cache[("Redis: Real-time Metrics")]
     end
 
     subgraph WorkerLayer["Distributed Benchmark Runners"]
         direction TB
-        K8s[EKS / AKS GPU Clusters]
-        Runner[Vector Search Runner]
-        Profiler[P99 Latency Tailing]
+        K8s["EKS / AKS GPU Clusters"]
+        Runner["Vector Search Runner"]
+        Profiler["P99 Latency Tailing"]
     end
 
     subgraph TargetDBs["Target Vector Database Layer"]
         direction TB
-        Milvus[Milvus / Qdrant Clusters]
-        Pinecone[Pinecone / Weaviate]
-        Chroma[Chroma / PGVector]
+        Milvus["Milvus / Qdrant Clusters"]
+        Pinecone["Pinecone / Weaviate"]
+        Chroma["Chroma / PGVector"]
     end
 
     subgraph DevOps["DevOps & AI Infrastructure"]
         direction TB
-        GH[GitHub Actions Pipelines]
-        TF[Terraform AI Modules]
-        Helm[Helm Chart Registry]
+        GH["GitHub Actions Pipelines"]
+        TF["Terraform AI Modules"]
+        Helm["Helm Chart Registry"]
     end
 
     subgraph Observability["Performance Observability"]
         direction TB
-        Prom[Prometheus / OpenTelemetry]
-        Grafana[Grafana AI Dashboards]
-        Audit[Immutable Experiment Logs]
+        Prom["Prometheus / OpenTelemetry"]
+        Grafana["Grafana AI Dashboards"]
+        Audit["Immutable Experiment Logs"]
     end
 
     %% Flow Arrows
@@ -125,21 +125,21 @@ graph LR
 The continuous path of an AI search platform from experiment specification and synthetic data generation to high-throughput indexing and real-time p99 latency profiling. This ensures zero-interruption operations through dependency-aware search lifecycles.
 
 ```mermaid
-graph TD
+flowchart TD
     subgraph Config["1. Define"]
-        Spec[Experiment Spec] --> Env[Infra Provisioning]
+        Spec["Experiment Spec"] --> Env["Infra Provisioning"]
     end
 
     subgraph Data["2. Prepare"]
-        VectorGen[Vector Generation] --> IndexBuild[Target DB Indexing]
+        VectorGen["Vector Generation"] --> IndexBuild["Target DB Indexing"]
     end
 
     subgraph Run["3. Execute"]
-        LoadGen[Query Load Generation] --> Metrics[p99 Latency Tailing]
+        LoadGen["Query Load Generation"] --> Metrics["p99 Latency Tailing"]
     end
 
     subgraph Report["4. Analyze"]
-        Recall[Recall Validation] --> ROI[Cost-Efficiency Scoring]
+        Recall["Recall Validation"] --> ROI["Cost-Efficiency Scoring"]
     end
 
     Env --> VectorGen
@@ -149,57 +149,57 @@ graph TD
 
 **Synthetic Vector Generation Flow:**
 ```mermaid
-graph LR
-    Dist[Normal/Gaussian Distribution] --> Gen[Python Generator]
-    Gen -->|Dimension: 1536| Tensor[Float32 Tensor]
-    Tensor -->|Batch Write| S3[Training Data Lake]
+flowchart LR
+    Dist["Normal/Gaussian Distribution"] --> Gen["Python Generator"]
+    Gen["Python Generator"] -->|Dimension: 1536| Tensor["Float32 Tensor"]
+    Tensor["Float32 Tensor"] -->|Batch Write| S3["Training Data Lake"]
 ```
 
 **Benchmark Run Sequencing:**
 ```mermaid
-graph TD
-    Pre[Warm-up Queries] --> Load[Load Generation]
-    Load --> Cool[Cool-down Period]
-    Cool --> Log[Aggregate Statistics]
+flowchart TD
+    Pre["Warm-up Queries"] --> Load["Load Generation"]
+    Load["Load Generation"] --> Cool["Cool-down Period"]
+    Cool["Cool-down Period"] --> Log["Aggregate Statistics"]
 ```
 
 ### 3. Distributed Intelligence Topology (Benchmark Runners & DBs)
 Strategically orchestrating standardized benchmark runners across global regions and diverse resource architectures, providing a unified institutional view of search performance.
 
 ```mermaid
-graph TD
-    Hub[Central Benchmark Hub] --> US[US-East Runner]
-    Hub --> EU[EU-West Runner]
-    US --> DB1[Milvus Cluster A]
-    EU --> DB2[Milvus Cluster B]
+flowchart TD
+    Hub["Central Benchmark Hub"] --> US["US-East Runner"]
+    Hub["Central Benchmark Hub"] --> EU["EU-West Runner"]
+    US["US-East Runner"] --> DB1["Milvus Cluster A"]
+    EU["EU-West Runner"] --> DB2["Milvus Cluster B"]
 ```
 
 **GPU Cluster Acceleration:**
 ```mermaid
-graph LR
-    CPU[CPU Orchestrator] --> GPU[NVIDIA A100/H100]
-    GPU -->|IVF_PQ Indexing| DB[Vector DB Instance]
+flowchart LR
+    CPU["CPU Orchestrator"] --> GPU["NVIDIA A100/H100"]
+    GPU["NVIDIA A100/H100"] -->|IVF_PQ Indexing| DB["Vector DB Instance"]
 ```
 
 ### 4. Governance Hub & Cost Control Plane Flow
 Executing complex logic for securing the bridge between latency goals and infrastructure budgets, ensuring every database configuration is optimized for cost-performance tradeoffs.
 
 ```mermaid
-graph LR
+flowchart LR
     subgraph Input["Requirements"]
-        Latency[Latency Goal]
-        Accuracy[Recall Goal]
-        Budget[Budget Constraint]
+        Latency["Latency Goal"]
+        Accuracy["Recall Goal"]
+        Budget["Budget Constraint"]
     end
 
     subgraph Evaluator["Vector-Bench Engine"]
-        Match{Evaluation}
+        Match{"Evaluation"}
     end
 
     subgraph Result["Recommendation"]
-        HNSW[HNSW: High Performance]
-        IVF[IVF: Balanced Scale]
-        Disk[DiskANN: Low Cost]
+        HNSW["HNSW: High Performance"]
+        IVF["IVF: Balanced Scale"]
+        Disk["DiskANN: Low Cost"]
     end
 
     Latency --> Match
@@ -212,105 +212,105 @@ graph LR
 
 **Recall Validation Logic:**
 ```mermaid
-graph TD
-    Query[Test Query] --> Result[Search Result]
-    Result --> Compare[Ground Truth Comparison]
-    Compare -->|Calculate| Score[Recall@K Metric]
+flowchart TD
+    Query["Test Query"] --> Result["Search Result"]
+    Result["Search Result"] --> Compare["Ground Truth Comparison"]
+    Compare["Ground Truth Comparison"] -->|Calculate| Score["Recall@K Metric"]
 ```
 
 ### 5. Multi-Cloud Intelligence Federation (Cross-Cloud AI)
 Automatically managing unified search standards across global regions and diverse cloud tenants, ensuring institutional data residency and privacy boundaries by default.
 
 ```mermaid
-graph LR
-    AWS[AWS Workloads] <-->|Vector Sync| Azure[Azure Search Hub]
-    Azure <--> GCP[Vertex AI Hub]
+flowchart LR
+    AWS["AWS Workloads"] <-->|Vector Sync| Azure["Azure Search Hub"]
+    Azure["Azure Search Hub"] <--> GCP["Vertex AI Hub"]
 ```
 
 ### 6. Encryption & Perimeter Protection Flow (Identity & Security)
 Managing the lifecycle of a search request, automatically enforcing institutional TLS 1.3 and resource encryption standards as required by security policy, ensuring zero-latency security confidence.
 
 ```mermaid
-graph LR
-    Client[Researcher] -->|mTLS| API[Benchmark API]
-    API -->|AES-256| Storage[Experiment Results]
+flowchart LR
+    Client["Researcher"] -->|mTLS| API["Benchmark API"]
+    API["Benchmark API"] -->|AES-256| Storage["Experiment Results"]
 ```
 
 **Resource Perimeter Isolation:**
 ```mermaid
-graph TD
-    Pub[Public API] --> FW[Security Perimeter]
-    FW --> Private[Private Benchmark Subnet]
-    Private --> DB[Isolated Vector DB]
+flowchart TD
+    Pub["Public API"] --> FW["Security Perimeter"]
+    FW["Security Perimeter"] --> Private["Private Benchmark Subnet"]
+    Private["Private Benchmark Subnet"] --> DB["Isolated Vector DB"]
 ```
 
 ### 7. Institutional Intelligence Maturity Scorecard (AI Performance Dashboard)
 Grading organizational performance based on key indicators: Recall Accuracy Index, Latency Compliance Index, and Search Adoption Scores.
 
 ```mermaid
-graph TD
-    A[Accuracy] --> Score[Maturity Index]
-    L[Latency] --> Score
-    C[Cost] --> Score
+flowchart TD
+    A["Accuracy"] --> Score["Maturity Index"]
+    L["Latency"] --> Score["Maturity Index"]
+    C["Cost"] --> Score["Maturity Index"]
 ```
 
 ### 8. Identity & RBAC for AI Governance
 Managing fine-grained access to benchmark hubs, provisioning workers, and audit logs between ML Engineers and Infrastructure teams.
 
 ```mermaid
-graph LR
-    ML[ML Engineer] -->|Experiment: Start| Hub[Benchmark Hub]
-    SRE[SRE Team] -->|Resource: Scale| Hub
-    Hub -->|Log| Audit[Audit Trail]
+flowchart LR
+    ML["ML Engineer"] -->|Experiment: Start| Hub["Benchmark Hub"]
+    SRE["SRE Team"] -->|Resource: Scale| Hub["Benchmark Hub"]
+    Hub["Benchmark Hub"] -->|Log| Audit["Audit Trail"]
 ```
 
 **Granular Experiment RBAC:**
 ```mermaid
-graph TD
-    Admin[Admin] --> ProjectA[Project Alpha: Full Access]
-    User[User] --> ProjectA[Project Alpha: View Only]
+flowchart TD
+    Admin["Admin"] --> ProjectA["Project Alpha: Full Access"]
+    User["User"] --> ProjectA["Project Alpha: View Only"]
 ```
 
 ### 9. IaC Deployment: Vector-DB-Benchmark-as-Code Framework
 Using modular CI/CD pipelines to deploy and manage the versioned distribution of the search hubs, target databases, and validation fleets.
 
 ```mermaid
-graph LR
-    Code[Benchmark Code] --> CI[GitHub Actions]
-    CI --> Deploy[Terraform/Helm]
-    Deploy --> K8s[EKS/AKS]
+flowchart LR
+    Code["Benchmark Code"] --> CI["GitHub Actions"]
+    CI["GitHub Actions"] --> Deploy["Terraform/Helm"]
+    Deploy["Terraform/Helm"] --> K8s["EKS/AKS"]
 ```
 
 ### 10. AIOps Intelligence Drift & Risk Validation Flow
 Using advanced analytics to identify sudden surges in query latency, unauthorized database changes, or unusual delivery pattern changes that could result in institutional risk or audit failure.
 
 ```mermaid
-graph TD
-    Latency[Latency Spike] --> Alert[Anomaly Detected]
-    Alert --> Diagnose[Root Cause Analysis]
+flowchart TD
+    Latency["Latency Spike"] --> Alert["Anomaly Detected"]
+    Alert["Anomaly Detected"] --> Diagnose["Root Cause Analysis"]
 ```
 
 **Index Performance Drift:**
 ```mermaid
-graph LR
-    Start[Fresh Index] --> Decay[Performance Decay]
-    Decay --> Rebuild[Automated Index Optimization]
+flowchart LR
+    Start["Fresh Index"] --> Decay["Performance Decay"]
+    Decay["Performance Decay"] --> Rebuild["Automated Index Optimization"]
 ```
 
 ### 11. Metadata Lake for Forensic AI Audit
 Storing long-term records of every search integration event (metadata), every benchmark executed, and every performance telemetry for institutional record-keeping and forensic analysis.
 
 ```mermaid
-graph LR
-    Event[Benchmark Event] -->|JSON| Lake[Audit Lake]
-    Lake --> Dash[Executive Dashboard]
+flowchart LR
+    Event["Benchmark Event"] -->|JSON| Lake["Audit Lake"]
+    Lake["Audit Lake"] --> Dash["Executive Dashboard"]
 ```
 
 **Forensic Experiment Record:**
 ```mermaid
-graph TD
-    ID[Experiment ID] --> Manifest[Model & Hardware Manifest]
-    Manifest --> Results[p99 & Recall Data]
+flowchart TD
+    ID["Experiment ID"] --> Manifest["Model & Hardware Manifest"]
+    Manifest["Model & Hardware Manifest"] --> Results["p99 & Recall Data"]
 ```
 
 ---
